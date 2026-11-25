@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche mémo — Les fichiers : FICP, FCC, FIBEN</title><style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{white-space:nowrap}.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}@media(max-width:640px){.tri,.duo{grid-template-columns:1fr}}.enc,tr,.tri,.duo{break-inside:avoid}
+.enc p,.cols p{margin:6px 0}.enc.ok{background:#F1F7F3;border-left-color:var(--ok)}.enc.ok .t{color:var(--ok)}
+.cols{display:grid;gap:14px;margin:16px 0}.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}.cols.c4{grid-template-columns:repeat(4,1fr)}.cols.c5,.cols.c6{grid-template-columns:repeat(3,1fr)}
+.cols>div>.enc{margin:0;height:100%}.cols table{margin:0}
+p.src{font-size:12.5px;color:var(--gris-moyen);line-height:1.5}
+td,th{vertical-align:top}
+@media(max-width:760px){.cols.c2,.cols.c3,.cols.c4,.cols.c5,.cols.c6{grid-template-columns:1fr}}
+table.frise{table-layout:fixed;font-size:13px}.enc h3{margin:2px 0 8px;font-family:Georgia,serif;color:var(--prune-fonce);font-size:16px}
+.cols>div>.enc{margin:0}
+</style></head><body>
+<header class="bandeau"><div class="wrap"><div class="chapitre">IOBSP NIVEAU 2 · BLOC 2 · JOURNÉE 3 — MODULE 4</div><h1>Les fichiers : FICP, FCC, FIBEN</h1><p class="sous">Fiche mémo détaillée — qui est fiché, qui alimente, qui consulte, combien de temps</p></div></header>
+<main class="wrap"><a class="dl" href="J3_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<table><tbody><tr><td></td><td><b>1 · Les trois fichiers en un coup d&#x27;œil</b></td></tr></tbody></table>
+<div class="cols c3"><div><div class="enc"><h3>FICP</h3><p><b>Les crédits</b></p><p>Incidents de remboursement caractérisés · surendettement.<br><b>Consultation obligatoire</b> avant tout octroi. N&#x27;interdit rien légalement.</p></div></div><div><div class="enc"><h3>FCC</h3><p><b>Les moyens de paiement</b></p><p>Chèque sans provision · retrait de carte pour usage abusif.<br>Emporte une <b>véritable interdiction</b>: celle d&#x27;émettre des chèques.</p></div></div><div><div class="enc"><h3>FIBEN</h3><p><b>Les entreprises</b></p><p>Entreprises, dirigeants, entrepreneurs<br>individuels · cotation Banque de France. <b>Usage prohibé</b> pour un crédit non<br>professionnel.</p></div></div></div>
+<p>« Je suis fiché à la Banque de France» ne désigne rien de précis: plusieurs fichiers coexistent, avec des objets, des effets et des durées différents. La première question à poser est toujours: <b>lequel ?</b></p>
+<table><tbody><tr><td></td><td><b>2 · Le tableau comparatif</b></td></tr></tbody></table>
+<table><thead><tr><th></th><th><b>FICP</b></th><th><b>FCC</b></th><th><b>FIBEN</b></th></tr></thead><tbody><tr><td><b>OBJET</b></td><td>Les crédits aux particuliers</td><td>Les moyens de paiement</td><td>Les entreprises et leurs dirigeants</td></tr><tr><td><b>QUI EST FICHÉ</b></td><td>Incident de remboursement caractérisé · personne en situation de surendettement dès le dépôt du dossier</td><td>Émetteur d&#x27;un chèque sans provision non régularisé · titulaire d&#x27;une carte retirée pour usage abusif</td><td>Entreprises, dirigeants, associés, entrepreneurs individuels</td></tr><tr><td><b>QUI ALIMENTE</b></td><td>Les établissements de crédit · la Banque de France elle-même pour le surendettement</td><td>Les établissements bancaires · décision judiciaire d&#x27;interdiction</td><td>Établissements de crédit, greffes, INSEE, entreprises, analyses de la Banque de France</td></tr><tr><td><b>QUI CONSULTE</b></td><td><b>Vous — obligatoirement</b> avant tout octroi de crédit et avant chaque reconduction annuelle d&#x27;un renouvelable</td><td>Les établissements bancaires, avant délivrance de moyens de paiement</td><td>Adhérents par contrat: Banque de France, IEDOM, ACPR, établissements de crédit et de paiement pour le crédit aux entreprises, certains assureurs, organismes publics à vocation économique</td></tr><tr><td><b>DURÉES</b></td><td><b>5 ans max</b> pour un incident non régularisé · <b>durée du plan sans excéder 7 ans</b> en surendettement, radiation à 5 ans si un plan de plus de 5 ans est respecté sans incident · <b>5 ans</b> en rétablissement personnel</td><td><b>5 ans max</b> pour chèque sans provision · <b>2</b> <b>ans</b> pour retrait de carte</td><td><b>3 ans</b> pour la cessation de fonctions ou d&#x27;activité · <b>4 ans</b> pour les autres informations, à compter de l&#x27;événement</td></tr><tr><td><b>SORTIE ANTICIPÉE</b></td><td>Régularisation → le créancier déclarant est tenu de demander la radiation</td><td>Régularisation → la banque demande la radiation</td><td>Actualisation de la cotation, au moins annuelle</td></tr><tr><td><b>EFFET JURIDIQUE</b></td><td><b>Aucune interdiction légale de crédit.</b> Pèse dans l&#x27;analyse de solvabilité</td><td><b>Interdiction bancaire</b>: plus aucun chèque, toutes banques, restitution des chéquiers. Le droit au compte demeure</td><td>Information soumise au <b>secret</b> <b>professionnel</b>, ne peut sortir de l&#x27;établissement</td></tr></tbody></table>
+<table><tbody><tr><td></td><td><b>3 · Le FICP en détail</b></td></tr></tbody></table>
+<p>Cadre: articles L. 751-1 à L. 752-1 du code de la consommation. Créé par la <b>loi Neiertz de 1989</b>; sa <b>consultation obligatoire</b> avant tout octroi date de la <b>loi Lagarde de 2010</b> — deux lois, deux rôles, c&#x27;est le piège du module 3.</p>
+<table><thead><tr><th><b>Situation</b></th><th><b>Durée d&#x27;inscription</b></th></tr></thead><tbody><tr><td><b>Incident de remboursement non régularisé</b></td><td>5 ans maximum à compter de l&#x27;inscription</td></tr><tr><td><b>Plan conventionnel ou mesures imposées</b></td><td>Durée du plan, <b>sans excéder 7 ans</b>; si le plan dépasse 5 ans et qu&#x27;il est respecté sans incident, radiation automatique au bout de la 5 e année</td></tr><tr><td><b>Procédure de rétablissement personnel</b></td><td>5 ans à compter de la décision ou de la clôture</td></tr><tr><td><b>Toute régularisation</b></td><td>Radiation anticipée — le créancier déclarant doit la demander</td></tr></tbody></table>
+<div class="enc"><span class="t">NE JAMAIS DIRE À UN CLIENT: « VOUS ÊTES INTERDIT DE CRÉDIT»</span><p>C&#x27;est <b>faux</b>, et c&#x27;est une faute de conseil. Le FICP n&#x27;emporte <b>aucune interdiction légale</b>: il informe le prêteur, qui décide. Ce qu&#x27;il faut dire, en revanche: <b>régulariser la dette entraîne la radiation anticipée</b> et permet de réexaminer le dossier. Information exacte, actionnable, et relevant de votre obligation d&#x27;explications adéquates.</p></div>
+<table><tbody><tr><td></td><td><b>4 · Le FCC en détail</b></td></tr></tbody></table>
+<p>Le fichier central des chèques ne concerne <b>pas</b> le crédit. Deux situations, deux durées.</p>
+<table><thead><tr><th><b>Situation</b></th><th><b>Effet et durée</b></th></tr></thead><tbody><tr><td><b>Chèque sans provision non régularisé</b></td><td><b>Interdiction bancaire</b>: interdiction d&#x27;émettre des chèques dans <b>toutes</b> les banques, restitution de l&#x27;ensemble des chéquiers, extension à tous les comptes. <b>5 ans maximum.</b> Sur un compte joint, les deux titulaires peuvent être concernés</td></tr><tr><td><b>Retrait de carte pour usage abusif</b></td><td><b>2 ans</b>, sauf régularisation anticipée</td></tr></tbody></table>
+<div class="enc"><span class="t">CE QUE LE FCC NE RETIRE PAS</span><p>Le <b>droit au compte</b> demeure, ainsi que des moyens de paiement adaptés — notamment une carte à autorisation systématique. Une inscription au FCC ne prive pas de compte bancaire.</p></div>
+<div class="enc ci"><span class="t">NE PAS CONFONDRE AVEC LE FNCI</span><p>Le <b>fichier national des chèques irréguliers</b>, hors programme, est consulté par les <b>commerçants</b> pour vérifier la régularité d&#x27;un chèque qu&#x27;on leur présente. Il ne concerne pas votre activité d&#x27;intermédiaire.</p></div>
+<table><tbody><tr><td></td><td><b>5 · FIBEN en détail — et l&#x27;interdiction d&#x27;usage</b></td></tr></tbody></table>
+<p>Le fichier bancaire des entreprises contient des données d&#x27;identification, des documents comptables et financiers, les encours de crédit, les incidents de paiement, les décisions de justice commerciales et les procédures collectives.</p>
+<table><thead><tr><th><b>Élément</b></th><th><b>Contenu</b></th></tr></thead><tbody><tr><td><b>Cote d&#x27;activité</b></td><td>Reflète le niveau de chiffre d&#x27;affaires de l&#x27;entreprise</td></tr><tr><td><b>Cote de crédit</b></td><td>Évalue la capacité de l&#x27;entreprise à honorer ses engagements financiers</td></tr><tr><td><b>Indicateur dirigeant</b></td><td>Concerne la personne physique: de la valeur neutre à une valeur signalant une exposition accrue au risque</td></tr><tr><td><b>Accès</b></td><td>Par <b>adhésion contractuelle</b>. Informations couvertes par le secret professionnel, ne pouvant sortir de l&#x27;établissement</td></tr><tr><td><b>Communication</b></td><td>La cotation est communiquée systématiquement au dirigeant, et actualisée au moins une fois par an</td></tr></tbody></table>
+<div class="enc al"><span class="t">LE POINT DÉCISIF DU MODULE</span><p><b>La prise en compte des données de FIBEN pour l&#x27;examen d&#x27;une demande de crédit destinée à des besoins NON PROFESSIONNELS est</b> <b>prohibée.</b><br>Un client sollicite un prêt personnel pour sa voiture familiale ou un crédit affecté pour sa cuisine ? Vous ne pouvez <b>pas</b> consulter son indicateur dirigeant, ni le faire entrer dans votre analyse — <b>même si votre établissement a accès au fichier</b>, et même si le client est par ailleurs dirigeant d&#x27;entreprise.<br>L&#x27;accès au fichier ne vaut pas autorisation de s&#x27;en servir. La question n&#x27;est pas « puis-je le lire ?» mais <b>« pour quel besoin ce crédit est-il</b> <b>sollicité ?»</b>. Si le même client revient financer sa société, FIBEN redevient pertinent.</p></div>
+<table><tbody><tr><td></td><td><b>6 · Les confusions à désamorcer</b></td></tr></tbody></table>
+<table><thead><tr><th><b>Affirmation entendue</b></th><th><b>Ce qu&#x27;il faut répondre</b></th></tr></thead><tbody><tr><td>« Je suis fiché à la Banque de France»</td><td>Ne désigne rien de précis. Demander <b>lequel</b>: FICP ou FCC, les effets n&#x27;ont rien à voir</td></tr><tr><td>« Être au FICP, c&#x27;est être interdit de crédit»</td><td><b>Faux.</b> Aucune interdiction légale. C&#x27;est le FCC qui emporte une interdiction — celle d&#x27;émettre des chèques</td></tr><tr><td>« Mon chèque rejeté va me bloquer pour mon crédit»</td><td>Le chèque relève du FCC, le crédit du FICP. Fichiers <b>parallèles</b>: on peut être à l&#x27;un sans l&#x27;autre, ou aux deux</td></tr><tr><td>« Mon établissement a FIBEN, autant regarder»</td><td><b>Prohibé</b> pour un besoin non professionnel. L&#x27;accès ne vaut pas autorisation d&#x27;usage</td></tr><tr><td>« Une fois fiché, c&#x27;est cinq ans quoi qu&#x27;il arrive»</td><td><b>Faux.</b> La régularisation entraîne la <b>radiation anticipée</b>, au FICP comme au FCC</td></tr></tbody></table>
+<div class="enc ok"><p><b>CE QUI TOMBE À L&#x27;EXAMEN</b></p><p>• Les quatre questions, pour chaque fichier: qui est fiché · qui alimente · qui consulte et quand · combien de temps.<br>• FICP: 5 ans (incident) · jusqu&#x27;à 7 ans (plan de surendettement) · 5 ans (rétablissement personnel) · radiation anticipée dès régularisation. • FCC: 5 ans (chèque sans provision) · 2 ans (retrait de carte).<br>• FIBEN: 3 ans (cessation de fonctions) · 4 ans (autres informations).<br>• Consultation du FICP obligatoire avant tout octroi <b>et</b> avant chaque reconduction annuelle d&#x27;un renouvelable.<br>• L&#x27;inscription au FICP n&#x27;est <b>pas</b> une interdiction de crédit.<br>• Usage de FIBEN <b>prohibé</b> pour un crédit à des besoins non professionnels.</p></div>
+<div class="enc"><span class="t">CE QUE LA RÉFORME DU 20 NOVEMBRE 2026 CHANGE ICI</span><p>Rien à l&#x27;architecture des fichiers. Mais puisque tous les découverts autorisés, les mini-crédits et le paiement fractionné entrent dans le champ du crédit à la consommation, l&#x27;évaluation de la solvabilité — et donc la consultation du FICP — s&#x27;étend à des opérations qui y échappaient. Un découvert de 150 € consenti après la bascule suppose une évaluation, <b>proportionnée</b> au montant et à la durée.</p></div>
+<p><i>Sources: code de la consommation, art. L. 751-1 à L. 752-1 · code monétaire et financier, art. L. 144-1 · loi n° 89-1010 du 31 décembre 1989 (Neiertz) · loi n° 2010-737 du 1 er</i> <i>juillet 2010 (Lagarde) · Banque de France, cotation des entreprises, indicateur dirigeant et règles d&#x27;accès à FIBEN · ordonnance n° 2025-880 du 3 septembre 2025 · arrêté du 18</i> <i>juillet 2022, annexe A, point B.1. Les durées d&#x27;inscription au FICP en matière de surendettement ont varié au fil des réformes: vérifier avant diffusion.</i></p>
+</main>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</body></html>
